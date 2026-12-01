@@ -124,20 +124,8 @@
   overflow: hidden;
   border: 3px solid #fff;
   border-radius: 22px;
-  background: radial-gradient(circle at 78% 43%, #275880 0, #163e68 36%, #0c274b 100%);
+  background: #102e55;
   box-shadow: 0 14px 36px #134e751f;
-}
-.market-showcase__panel::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  right: -58px;
-  top: -110px;
-  width: 420px;
-  height: 420px;
-  border: 24px solid #75c9ff17;
-  border-radius: 50%;
-  pointer-events: none;
 }
 .market-showcase__content {
   z-index: 1;
@@ -173,7 +161,6 @@
   height: 315px;
   max-width: 100%;
   object-fit: contain;
-  mix-blend-mode: screen;
 }
 
 @media (max-width: 760px) {
@@ -226,5 +213,4 @@
   .mascot-welcome__content p,
   .market-showcase__content h2,
   .market-showcase__content p { color: #123966; }
-  .market-showcase__art img { mix-blend-mode: normal; }
 }
