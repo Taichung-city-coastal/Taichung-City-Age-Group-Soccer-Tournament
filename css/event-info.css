@@ -2,6 +2,8 @@
    Small screens display the same cells as readable dated cards. */
 #program td div + div { margin-top: 2px; }
 #program tbody th { white-space: nowrap; }
+#groups table { min-width: 790px; }
+
 #invitation-card .invitation-card-link {
   display: block;
   width: 100%;
