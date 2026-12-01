@@ -68,6 +68,15 @@ window.TEAM_INTRODUCTIONS = [
     "category": "參賽球隊"
   },
   {
+    "name": "Swazi FC",
+    "description": "Swazi FC\n來自非洲的史瓦帝尼球隊",
+    "images": [
+      "assets/球隊介紹/Swazi FC/照片/5A2BD47F-D466-4935-AA3A-5F6B3CD89B53.jpg",
+      "assets/球隊介紹/Swazi FC/照片/913915542_122307984170190046_6334797087367602761232_n.jpg"
+    ],
+    "category": "參賽球隊"
+  },
+  {
     "name": "TAICHUNG LIONS FC｜台中小獅子足球俱樂部",
     "description": "創立於2018年，Taichung Lions FC 致力於為孩子打造充滿樂趣、專業且具國際視野的足球學習環境。\n\n我們相信，足球不只是技術與比賽，更是培養自信、創造力、獨立思考與團隊合作的重要過程。透過專業指導與遊戲式訓練，讓球員在享受足球的同時，持續提升技巧、累積經驗，並勇於迎接挑戰。\n\n我們重視每位球員的成長，期望孩子們在訓練與競賽中互相學習、共同進步，享受足球帶來的快樂與成就。\n\nTAICHUNG LIONS FC — Happiness First. Skills Second. Confidence Forever.\n\n我們追求的不只是比賽的勝負，更是每一位孩子的成長。",
     "images": [
@@ -195,7 +204,7 @@ window.TEAM_INTRODUCTIONS = [
   },
   {
     "name": "臺中櫻花",
-    "description": "臺中櫻花成立於2025年，是臺中近年投入木蘭足球聯賽的新興女子足球隊，透過總統盃賽事取得聯賽參賽資格，也為臺中女足注入嶄新能量，是臺中女足的新生力量。\n12月5日，臺中藍鯨與臺中櫻花",
+    "description": "臺中櫻花成立於2025年，是臺中近年投入木蘭足球聯賽的新興女子足球隊，透過總統盃賽事取得聯賽參賽資格，也為臺中女足注入嶄新能量，是臺中女足的新生力量。",
     "images": [
       "assets/球隊介紹/臺中櫻花/照片/913915542_122307984170190046_6334797087367602762_n.jpg"
     ],
