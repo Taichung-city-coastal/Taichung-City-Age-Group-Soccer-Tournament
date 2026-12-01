@@ -7,7 +7,8 @@
   const ADULT_MATCHES = Object.freeze([
     { type: "match", division: "adult", matchNo: null, date: "12/5", time: "1600-1700", field: "11人制球場", teamA: "藍鯨", score: "", teamB: "香港" },
     { type: "match", division: "adult", matchNo: null, date: "12/5", time: "1800-1900", field: "11人制球場", teamA: "櫻花", score: "", teamB: "香港" },
-    { type: "match", division: "adult", matchNo: null, date: "12/5", time: "1900-2100", field: "11人制球場", teamA: "半線蒼鷹", score: "", teamB: "越南" },
+    { type: "match", division: "adult", matchNo: null, date: "12/5", time: "1900-2000", field: "11人制球場", teamA: "半線蒼鷹", score: "", teamB: "越南" },
+    { type: "match", division: "adult", matchNo: null, date: "12/5", time: "2000-2100", field: "11人制球場", teamA: "史瓦帝尼", score: "", teamB: "越南" },
     { type: "match", division: "adult", matchNo: null, date: "12/13", time: "1600-1800", field: "11人制球場", teamA: "臺中 Futuro", score: "", teamB: "臺電" }
   ]);
   const REFRESH_INTERVAL_MS = 30000;
