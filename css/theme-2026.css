@@ -187,8 +187,6 @@ body.facebook-dialog-open{overflow:hidden}
 .partner-logo.partner-link:hover{transform:translateY(-3px);box-shadow:0 9px 25px #11568928}
 .partner-link-indicator{font-size:16px;color:var(--orange)}
 .partner-row .partner-link-name{display:inline-block;font-size:20px;line-height:1.5}
-.partner-wordmark{display:flex;align-items:center;justify-content:center;gap:11px;font-size:clamp(18px,2.5vw,26px);font-weight:900;color:#175484;text-align:center}
-.partner-wordmark:before{content:"◆";font-size:29px;color:#f4ad24}
 .association-strip a.association-logo-link{display:block;flex-shrink:0;border-radius:12px}
 .association-strip a.association-logo-link:hover img{box-shadow:0 6px 20px #155b8a55}
 
