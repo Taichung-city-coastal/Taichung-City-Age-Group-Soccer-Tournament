@@ -1,0 +1,230 @@
+/* Website accents made from the supplied mascot and football milk-tea artwork. */
+.mascot-welcome {
+  padding-top: 24px;
+}
+.mascot-welcome__panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 1.42fr) minmax(0, 1fr);
+  align-items: end;
+  min-height: 292px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #103762 0%, #166ca7 58%, #2b9bd1 100%);
+  box-shadow: 0 14px 35px #1057852b;
+}
+.mascot-welcome__panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 17px 20px 20px;
+  border: 2px solid #ffffff24;
+  border-radius: 50%;
+  transform: scaleX(1.5);
+  pointer-events: none;
+}
+.mascot-welcome__panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 13px;
+  background: linear-gradient(90deg, #3da536, #7ac74c 48%, #3da536);
+}
+.mascot-welcome__character {
+  z-index: 1;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: 6px;
+}
+.mascot-welcome__character img {
+  width: auto;
+  height: 270px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 14px 8px #051d3e60);
+  animation: mascot-float 5s ease-in-out infinite;
+}
+.mascot-welcome__character--girl img { animation-delay: -2.5s; }
+.mascot-welcome__content {
+  z-index: 2;
+  align-self: center;
+  min-width: 0;
+  padding: 34px 0 32px;
+  color: #fff;
+  text-align: center;
+}
+.mascot-welcome__kicker,
+.market-showcase__kicker {
+  display: block;
+  margin-bottom: 12px;
+  color: #ffdb78;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.mascot-welcome__content h2 {
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 900;
+  line-height: 1.24;
+}
+.mascot-welcome__content p {
+  max-width: 360px;
+  margin: 0 auto 21px;
+  color: #e5f6ff;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.mascot-welcome__link,
+.market-showcase__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: #ffce48;
+  color: #113e67;
+  font-size: 13px;
+  font-weight: 900;
+  transition: background .2s, transform .2s;
+}
+.mascot-welcome__link:hover,
+.market-showcase__link:hover {
+  background: #ffe58b;
+  transform: translateY(-2px);
+}
+.mascot-welcome__link:focus-visible,
+.market-showcase__link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.market-showcase {
+  margin-top: 42px;
+}
+.market-showcase__panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  min-height: 315px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 22px;
+  background: radial-gradient(circle at 78% 43%, #275880 0, #163e68 36%, #0c274b 100%);
+  box-shadow: 0 14px 36px #134e751f;
+}
+.market-showcase__panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -58px;
+  top: -110px;
+  width: 420px;
+  height: 420px;
+  border: 24px solid #75c9ff17;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.market-showcase__content {
+  z-index: 1;
+  align-self: center;
+  padding: 38px clamp(25px, 4vw, 56px);
+}
+.market-showcase__content h2 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(27px, 3vw, 37px);
+  font-weight: 900;
+  line-height: 1.32;
+}
+.market-showcase__content p {
+  max-width: 455px;
+  margin-bottom: 24px;
+  color: #d8edfa;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.market-showcase__art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px 20px 8px 0;
+}
+.market-showcase__art img {
+  display: block;
+  width: auto;
+  height: 315px;
+  max-width: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+@media (max-width: 760px) {
+  .mascot-welcome { padding-top: 18px; }
+  .mascot-welcome__panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    min-height: 0;
+    border-radius: 17px;
+  }
+  .mascot-welcome__content {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 28px 17px 10px;
+  }
+  .mascot-welcome__kicker { font-size: 9px; letter-spacing: .1em; }
+  .mascot-welcome__content h2 { font-size: 30px; }
+  .mascot-welcome__content p { font-size: 12px; margin-bottom: 15px; }
+  .mascot-welcome__character { grid-row: 2; padding: 0 4px; }
+  .mascot-welcome__character img { height: 170px; }
+  .mascot-welcome__character--boy { grid-column: 1; }
+  .mascot-welcome__character--girl { grid-column: 2; }
+  .market-showcase { margin-top: 30px; }
+  .market-showcase__panel {
+    grid-template-columns: 1fr;
+    border-radius: 17px;
+  }
+  .market-showcase__content { padding: 29px 24px 6px; text-align: center; }
+  .market-showcase__content h2 { font-size: 29px; }
+  .market-showcase__content h2 br { display: none; }
+  .market-showcase__content p { margin: 0 auto 18px; font-size: 13px; }
+  .market-showcase__art { padding: 0 22px 5px; }
+  .market-showcase__art img { height: 235px; }
+}
+@media (max-width: 370px) {
+  .mascot-welcome__content { padding-inline: 12px; }
+  .mascot-welcome__content h2 { font-size: 27px; }
+  .mascot-welcome__character img { height: 147px; }
+  .market-showcase__content { padding-inline: 17px; }
+  .market-showcase__content h2 { font-size: 26px; }
+  .market-showcase__art img { height: 210px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-welcome__character img { animation: none; }
+}
+@media print {
+  .mascot-welcome__panel,
+  .market-showcase__panel { background: #fff; border-color: #aaa; box-shadow: none; }
+  .mascot-welcome__content h2,
+  .mascot-welcome__content p,
+  .market-showcase__content h2,
+  .market-showcase__content p { color: #123966; }
+  .market-showcase__art img { mix-blend-mode: normal; }
+}
