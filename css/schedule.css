@@ -1,5 +1,7 @@
 /* Live schedule, following the score-card layout of /2026 (學童盃). */
 .schedule-page { --match-blue:#125d95; --match-ink:#183c60; }
+.schedule-page .schedule-heading-inner {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.schedule-page .schedule-leaderboard-link {flex-shrink:0;white-space:nowrap;min-height:48px}
 .schedule-page .schedule-controls {
   display:grid;
   grid-template-columns:minmax(190px,240px) minmax(230px,1fr);
@@ -233,6 +235,10 @@
   .cup-bracket-gesture-tip {font-size:10px}
   .cup-bracket-zoom-button {min-width:36px;min-height:35px;padding:4px 7px;font-size:13px}
   .cup-bracket-scroll {max-height:min(68vh,580px)}
+}
+@media(max-width:480px) {
+  .schedule-page .schedule-heading-inner {align-items:stretch}
+  .schedule-page .schedule-leaderboard-link {width:100%}
 }
 @media(max-width:370px) {
   .cup-bracket-gesture-tip {max-width:90px;line-height:1.4}
