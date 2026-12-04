@@ -1,11 +1,11 @@
 # 115年臺中市分齡足球友誼賽暨國際足球邀請賽
 
-直接開啟 index.html 即可瀏覽，不需要安裝套件或啟動伺服器。發佈時，將根目錄的九個 HTML、`css/`、`js/`、`主視覺.jpg`、`logo.jpg`、競賽章程 PDF 及 `assets/` 資料夾一併上傳。`範例/` 資料夾不屬於新網站。
+直接開啟 index.html 即可瀏覽，不需要安裝套件或啟動伺服器。發佈時，將根目錄的十個 HTML、`css/`、`js/`、`主視覺.jpg`、`logo.jpg`、競賽章程 PDF 及 `assets/` 資料夾一併上傳。`範例/` 資料夾不屬於新網站。
 
-本網站使用**獨立的樣式與腳本**：九個正式頁面載入 `css/site.css` 與 `css/theme-2026.css`，球隊介紹頁另載入 `css/teams.css`、`js/team-data.js` 及 `js/teams.js`；賽程頁另外載入 `css/schedule.css`、`js/schedule-engine.js`、`js/schedule-groups.js`、`js/schedule-bracket.js` 及 `js/schedule.js`；所有頁面均載入 `js/site.js`。
+本網站使用**獨立的樣式與腳本**：十個正式頁面載入 `css/site.css` 與 `css/theme-2026.css`，球隊介紹頁另載入 `css/teams.css`、`js/team-data.js` 及 `js/teams.js`；賽程頁另外載入 `css/schedule.css`、`js/schedule-engine.js`、`js/schedule-groups.js`、`js/schedule-bracket.js` 及 `js/schedule.js`；射手榜頁另外載入 `css/goal-leaderboard.css`、`js/goal-leaderboard.js`；所有頁面均載入 `js/site.js`。
 
 ## GitHub Pages 發布
-1. 使用新版 `GitHub-Pages-新版主視覺與FB公告.zip`，解壓縮後**上傳全部內容**，不要只上傳 ZIP 本身。舊的 `GitHub-Pages-完整發布版.zip` 是修改前的版本。
+1. 使用目前 `/115` 工作目錄的最新版網站檔案，包含新加入的 `goal-leaderboard.html`、`css/goal-leaderboard.css` 及 `js/goal-leaderboard.js`，**上傳全部內容**。先前產製的 `GitHub-Pages-新版主視覺與FB公告.zip` 與 `GitHub-Pages-完整發布版.zip` 不包含這次更新，不宜直接作為發佈版本。
 2. GitHub 儲存庫的 `main` 分支根目錄應直接看到 `index.html`、`css/`、`js/`、`assets/`、主視覺圖、Logo、各 HTML 頁面及章程 PDF。不要多包一層資料夾，也不要上傳 `範例/` 或 `.qa/`。
 3. 到 GitHub 儲存庫 **Settings → Pages**，在 **Build and deployment** 選擇 **Deploy from a branch**，**main**、**/(root)**，並儲存。
 4. 上傳完成後檢查瀏覽器開發者工具的 Network：`css/site.css`、`js/site.js` 與圖片應回傳 200，不應再出現 404；如仍看到舊畫面，請重新整理快取。
@@ -16,6 +16,7 @@
 - teams.html：參賽球隊介紹，22 支球隊（素材資料夾 21 隊及原公告香港熱火體育會）、82 張照片；含新增的 Swazi FC 及更新後的臺中櫻花介紹，原本的藍鯨、海線、山海屯也保留，點選球隊卡片即可開啟可關閉的完整介紹與相簿
 - event-info.html：活動亮點下方有足球奶茶主題市集卡片，另有活動流程、組別資格、分組比賽時間及報名資訊；奶茶圖片使用真正去背、有透明通道的 `assets/足球奶茶-去背.webp`，保留同名 PNG 備份
 - schedule.html：U6、U8、U10、U12、U15 的日期分組對戰卡片、隊名搜尋、日期篩選、重新整理；「小組圖與積分」顯示固定隊名的三角形／四角形圖與積分表；「對戰階梯圖」依大會手繪固定籤位，用學童盃風格的直角晉級線、冠季軍賽、比分與亮線顯示；成人組顯示固定邀請賽賽程與開幕典禮
+- goal-leaderboard.html：即時射手榜，依 U6、U8、U10、U12、U15 歲組顯示前五名，成人組有紀錄時才顯示；進球數與名次有動畫，每 30 秒向足協網站查詢更新。
 - regulations.html：章程重點、PDF 預覽／下載
 - venue-map.html：活動會場使用 `assets/map.jpg` 平面圖展示，可開啟原尺寸；保留 Google 地圖查詢
 - partners.html：依主視覺列示主辦、協辦與承辦單位；Logo 與名稱可開啟官方網站／Facebook
@@ -46,7 +47,8 @@ U6、U8、U10、U12、U15 目前依公開 Google 試算表顯示賽程；成人�
 固定分組名單：2026-11-26 直接讀取上述 Google 試算表各頁右側的分組欄（U6 的 L/M、U8 的 K/L/M、U10/U12/U15 的 J/K），已核對 11 組、39 隊，完整名稱寫死在 `js/schedule-engine.js` 的 `GROUPS`。U6 已依最新大會表更正：A 組為東勢幼兒園（閃電疾風）、U-Kicker、ORIGINAL；B 組為 LOBO、海線、HIKARI、灣島黑狼。U6 場次 1–9 的小組對戰也已和最新試算表核對，A 組 3 場、B 組 6 場均無跨組；準決賽 10/11 的 A1、A2、B1、B2 由修正後積分決定。日後修改試算表的分組欄不會自動改變網站隊名；要更動分組，必須編輯該本地常數。賽程只讀試算表 A–H 欄的時間、場次與比分。
 小組圖：`js/schedule-groups.js` 使用固定名單畫出學童盃風格的三角／方形對戰圖，依同組對戰場次將比分寫在相應邊線上。積分表顯示賽、勝、和、敗、進球、失球、積分（勝 3／和 1／敗 0），不顯示淨勝球欄或積分規則小字。同分依相關隊伍勝負關係→相關淨勝球→相關進球數→全組淨勝球→全組進球數→公平競賽判定；小組賽全部完成且沒有未解同分時才確定名次與 A1/A2 籤位，避免假晉級。
 淘汰賽場次依大會手繪固定：U8 附加賽 16（C1 vs B2）、17（A2 vs C2），準決賽 18（A1 vs 16勝）、19（17勝 vs B1），季軍戰 20（18敗 vs 19敗），冠軍戰 21（18勝 vs 19勝）；U10 的準決賽為 7/8、季軍戰 9、冠軍戰 10；U12 為 13/14、15、16；U6、U15 為 10/11、12、13。固定籤位在 `js/schedule-engine.js` 的 `BRACKET_CONFIG`，`buildFixedBracket()` 處理分組排名、比分、勝敗、OT 與 PK，左右對戰方序以手繪為準，試算表若採反序則自動對應比分。`js/schedule-bracket.js` 依 `/2026/live-draws.js`「學童盃」的實際實作：場次編號置於橫線下方、比分固定在編號下；有正式比分的場次才由底部開始播放黃綠光線及光點，兩隊交會後揭露比分、淘汰敗隊光線淡出；沒有登錄比分的場次維持靜態白線、不出現光點、不向後續場次預先晉級；季軍藍線待兩場準決賽完成才解鎖，季軍戰有比分後才播放藍色光線。縮放控制同學童盃：適合按鈕依圖寬自動縮放並置中、範圍 20%–240%、± 每次 1.25 倍、Ctrl+滾輪/雙指捏合以指標位置為中心、單指拖曳、保留手動縮放與捲動位置；另外支援桌機滑鼠拖曳。電腦版階梯圖面板最大寬度 1100px、預設 fit 倍率再減少約 10%，手機縮放不變。偏好減少動態效果的裝置會直接揭露比分。未賽及未決排名顯示 A1/B1 等籤位，不虛構勝隊或比分。
-導航與頁尾直接寫入各 HTML；調整共同導航時請同步九頁。
+導航與頁尾直接寫入各 HTML；調整共同導航時請同步十頁。
+即時射手榜從 `https://asia-east1-sealine-website.cloudfunctions.net/public115GoalLeaderboard` 取得本屆已公告賽事的進球資料。此唯讀介面只回傳球隊、姓名、背號、進球數與更新時間，不會提供會員身分證、電話、生日、UID 或完整報名名冊；上線前須先部署足協 Firebase 後端的新函式，再將新增的 HTML/CSS/JS 一併上傳到 GitHub Pages。
 所有核心圖片均為本機素材，無須外部字型或 CDN；香港熱火體育會的 Facebook 原文連結需要網路。
 正式網站上線後可將 og:image（目前為 `主視覺.jpg`）改成正式站的完整絕對網址。
 
