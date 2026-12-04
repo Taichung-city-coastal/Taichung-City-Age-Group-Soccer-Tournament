@@ -5,8 +5,9 @@
   const SHEETS = { u6: "U6", u8: "U8", u10: "U10", u12: "U12", u15: "U15" };
   // 成人邀請賽固定在網站中，從不向 Google 試算表讀取或覆寫。
   const ADULT_MATCHES = Object.freeze([
-    { type: "match", division: "adult", matchNo: null, date: "12/5", time: "1600-1700", field: "11人制球場", teamA: "藍鯨", score: "", teamB: "香港" },
-    { type: "match", division: "adult", matchNo: null, date: "12/5", time: "1800-1900", field: "11人制球場", teamA: "櫻花", score: "", teamB: "香港" },
+    { type: "match", division: "adult", matchNo: null, date: "12/5", time: "1530-1615", field: "11人制球場", teamA: "台中藍鯨", score: "", teamB: "香港ON FIRE" },
+    { type: "event", division: "adult", date: "12/5", time: "1700-1800", title: "開幕典禮" },
+    { type: "match", division: "adult", matchNo: null, date: "12/5", time: "1800-1845", field: "11人制球場", teamA: "臺中櫻花", score: "", teamB: "香港ON FIRE" },
     { type: "match", division: "adult", matchNo: null, date: "12/5", time: "1900-2000", field: "11人制球場", teamA: "半線蒼鷹", score: "", teamB: "越南" },
     { type: "match", division: "adult", matchNo: null, date: "12/5", time: "2000-2100", field: "11人制球場", teamA: "史瓦帝尼", score: "", teamB: "越南" },
     { type: "match", division: "adult", matchNo: null, date: "12/13", time: "1600-1800", field: "11人制球場", teamA: "臺中 Futuro", score: "", teamB: "臺電" }
@@ -98,7 +99,9 @@
   function scheduleCard(match) {
     if (match.type === "event") {
       const event = node("div", "schedule-ceremony");
-      event.append(node("strong", "", match.field || match.title || "大會活動"));
+      event.append(node("strong", "", match.division === "adult"
+        ? (match.title || match.field || "大會活動")
+        : (match.field || match.title || "大會活動")));
       event.append(node("span", "", formatTime(match.time)));
       return event;
     }
