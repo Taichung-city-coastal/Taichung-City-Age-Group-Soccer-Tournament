@@ -10,31 +10,30 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  // 固定分組快照：2026-11-26 依大會 Google 試算表更正 U6，
-  // 將「東勢幼兒園（閃電疾風）」與「LOBO」互換 A/B 組。
+  // 固定分組快照：2026-12-05 依大會 Google 試算表同步各歲組隊名。
   // U6: L/M、U8: K/L/M、U10/U12/U15: J/K。
   // 網站只從賽程 A-H 欄更新比分，絕不在執行時重抓或覆蓋這份分組隊名。
   const GROUPS = Object.freeze({
     u6: Object.freeze({
       A: Object.freeze(["東勢幼兒園（閃電疾風）", "U-Kicker", "ORIGINAL"]),
-      B: Object.freeze(["LOBO", "海線", "HIKARI", "灣島黑狼"])
+      B: Object.freeze(["LOBO", "海線", "HIKARI光之足球", "灣島黑狼"])
     }),
     u8: Object.freeze({
-      A: Object.freeze(["藍鯨", "永隆", "山海屯", "TRAVELER"]),
-      B: Object.freeze(["SAKURA(日本)", "埔里小獅王", "兒協老鷹隊", "海線"]),
-      C: Object.freeze(["Taichung Lions", "肯尼獅", "南光熊讚"])
+      A: Object.freeze(["台中藍鯨", "YLES永隆", "山海屯", "TRAVELER"]),
+      B: Object.freeze(["SAKURA FC", "埔里小獅王", "兒協老鷹隊", "海線"]),
+      C: Object.freeze(["Taichung Lions", "苗栗肯尼獅", "南光熊讚"])
     }),
     u10: Object.freeze({
       A: Object.freeze(["ORIGINAL", "海線", "埔里小獅王"]),
       B: Object.freeze(["山海屯", "苗栗海洋", "TRAVELER"])
     }),
     u12: Object.freeze({
-      A: Object.freeze(["TRAVELER", "肯尼獅", "南光熊讚", "BEST"]),
-      B: Object.freeze(["KICKSTART(捷克/美國)", "惠文", "海線", "苗栗海洋"])
+      A: Object.freeze(["TRAVELER", "苗栗肯尼獅", "南光熊讚", "BEST足球俱樂部"]),
+      B: Object.freeze(["KICKSTART", "惠文獵豹", "海線", "苗栗海洋"])
     }),
     u15: Object.freeze({
-      A: Object.freeze(["BEST", "肯尼獅", "THUFC"]),
-      B: Object.freeze(["藍鯨", "海線", "TRAVELER", "KICKSTART"])
+      A: Object.freeze(["BEST足球俱樂部", "苗栗肯尼獅", "THUFC"]),
+      B: Object.freeze(["台中藍鯨U15", "海線", "TRAVELER", "KICKSTART"])
     })
   });
 
@@ -77,13 +76,20 @@
     "lobofc": "LOBO",
     "originalfc": "ORIGINAL",
     "ukickerfootballclub": "U-Kicker",
-    "sakurafc": "SAKURA(日本)",
-    "台中藍鯨": "藍鯨",
+    "hikari": "HIKARI光之足球",
+    "sakurafc": "SAKURA FC",
+    "藍鯨": "台中藍鯨",
+    "u15:藍鯨": "台中藍鯨U15",
+    "u15:台中藍鯨": "台中藍鯨U15",
+    "永隆": "YLES永隆",
     "taichunglionsfc": "Taichung Lions",
-    "肯尼獅足球俱樂部": "肯尼獅",
+    "肯尼獅": "苗栗肯尼獅",
+    "肯尼獅足球俱樂部": "苗栗肯尼獅",
     "旅人": "TRAVELER",
     "travelerfootballclub": "TRAVELER",
-    "bestfc": "BEST",
+    "best": "BEST足球俱樂部",
+    "bestfc": "BEST足球俱樂部",
+    "惠文": "惠文獵豹",
     "kickstartfootballclub": "KICKSTART",
     "灣島黑狼fc": "灣島黑狼"
   });
@@ -117,7 +123,7 @@
     const exact = teams.filter((team) => teamKey(team) === exactKey);
     if (exact.length === 1) return exact[0];
 
-    const alias = TEAM_ALIASES[exactKey];
+    const alias = TEAM_ALIASES[division + ":" + exactKey] || TEAM_ALIASES[exactKey];
     if (alias) {
       const aliased = teams.find((team) => teamKey(team) === teamKey(alias) || looseTeamKey(team) === looseTeamKey(alias));
       if (aliased) return aliased;

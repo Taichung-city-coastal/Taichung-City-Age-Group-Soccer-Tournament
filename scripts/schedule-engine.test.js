@@ -75,12 +75,20 @@ function gvizRow(values) {
 // 已知分組必須內建，並接受常見正式隊名別名但不任意模糊配對。
 {
   assert.deepEqual(engine.GROUPS.u6.A, ["東勢幼兒園（閃電疾風）", "U-Kicker", "ORIGINAL"]);
-  assert.deepEqual(engine.GROUPS.u6.B, ["LOBO", "海線", "HIKARI", "灣島黑狼"]);
+  assert.deepEqual(engine.GROUPS.u6.B, ["LOBO", "海線", "HIKARI光之足球", "灣島黑狼"]);
   assert.equal(engine.canonicalTeam("u6", "LOBO FC"), "LOBO");
   assert.equal(engine.groupLetterForTeam("u6", "LOBO"), "B");
   assert.equal(engine.groupLetterForTeam("u6", "東勢幼兒園（閃電疾風）"), "A");
-  assert.equal(engine.canonicalTeam("u8", "台中藍鯨"), "藍鯨");
-  assert.equal(engine.canonicalTeam("u12", "KICKSTART Football Club"), "KICKSTART(捷克/美國)");
+  assert.equal(engine.canonicalTeam("u6", "HIKARI"), "HIKARI光之足球");
+  assert.equal(engine.canonicalTeam("u8", "藍鯨"), "台中藍鯨");
+  assert.equal(engine.canonicalTeam("u8", "永隆"), "YLES永隆");
+  assert.equal(engine.canonicalTeam("u8", "SAKURA(日本)"), "SAKURA FC");
+  assert.equal(engine.canonicalTeam("u8", "肯尼獅"), "苗栗肯尼獅");
+  assert.equal(engine.canonicalTeam("u12", "BEST"), "BEST足球俱樂部");
+  assert.equal(engine.canonicalTeam("u12", "惠文"), "惠文獵豹");
+  assert.equal(engine.canonicalTeam("u12", "KICKSTART Football Club"), "KICKSTART");
+  assert.equal(engine.canonicalTeam("u15", "藍鯨"), "台中藍鯨U15");
+  assert.equal(engine.canonicalTeam("u15", "台中藍鯨"), "台中藍鯨U15");
 }
 
 // U6 交換後，兩組積分及準決賽 A1/A2/B1/B2 必須一起更新。
@@ -88,13 +96,13 @@ function gvizRow(values) {
   const rows = [
     match(1, "u6", "東勢幼兒園（閃電疾風）", "2:0", "U-Kicker"),
     match(2, "u6", "LOBO", "3:0", "海線"),
-    match(3, "u6", "HIKARI", "1:0", "灣島黑狼"),
+    match(3, "u6", "HIKARI光之足球", "1:0", "灣島黑狼"),
     match(4, "u6", "東勢幼兒園（閃電疾風）", "2:0", "ORIGINAL"),
-    match(5, "u6", "HIKARI", "0:3", "LOBO"),
+    match(5, "u6", "HIKARI光之足球", "0:3", "LOBO"),
     match(6, "u6", "海線", "2:0", "灣島黑狼"),
     match(7, "u6", "U-Kicker", "1:0", "ORIGINAL"),
     match(8, "u6", "LOBO", "3:0", "灣島黑狼"),
-    match(9, "u6", "海線", "2:0", "HIKARI")
+    match(9, "u6", "海線", "2:0", "HIKARI光之足球")
   ];
   const groups = engine.computeAllGroupStandings("u6", rows);
   assert.equal(groups.A.complete, true);
@@ -111,16 +119,16 @@ function gvizRow(values) {
 // 同積分先看相關隊伍勝負關係；兩個不同積分群都必須分得出直接對戰順位。
 {
   const rows = [
-    match(1, "u8", "藍鯨", "1:0", "永隆"),
-    match(2, "u8", "山海屯", "1:0", "藍鯨"),
-    match(3, "u8", "TRAVELER", "1:0", "藍鯨"),
-    match(4, "u8", "永隆", "1:0", "山海屯"),
-    match(5, "u8", "TRAVELER", "1:0", "永隆"),
+    match(1, "u8", "台中藍鯨", "1:0", "YLES永隆"),
+    match(2, "u8", "山海屯", "1:0", "台中藍鯨"),
+    match(3, "u8", "TRAVELER", "1:0", "台中藍鯨"),
+    match(4, "u8", "YLES永隆", "1:0", "山海屯"),
+    match(5, "u8", "TRAVELER", "1:0", "YLES永隆"),
     match(6, "u8", "山海屯", "1:0", "TRAVELER")
   ];
   const standings = engine.computeGroupStandings("u8", rows, "A");
   assert.equal(standings.complete, true);
-  assert.deepEqual(standings.ranking, ["山海屯", "TRAVELER", "藍鯨", "永隆"]);
+  assert.deepEqual(standings.ranking, ["山海屯", "TRAVELER", "台中藍鯨", "YLES永隆"]);
   assert.deepEqual(standings.qualifiers, { A1: "山海屯", A2: "TRAVELER" });
 }
 
@@ -135,8 +143,8 @@ function gvizRow(values) {
     match(6, "u8", "山海屯", "1:0", "TRAVELER")
   ];
   const standings = engine.computeGroupStandings("u8", rows, "A");
-  assert.deepEqual(standings.ranking, ["永隆", "藍鯨", "山海屯", "TRAVELER"]);
-  assert.deepEqual(standings.qualifiers, { A1: "永隆", A2: "藍鯨" });
+  assert.deepEqual(standings.ranking, ["YLES永隆", "台中藍鯨", "山海屯", "TRAVELER"]);
+  assert.deepEqual(standings.qualifiers, { A1: "YLES永隆", A2: "台中藍鯨" });
 }
 
 // 小組未完成不得產生 A1/A2；公平競賽無資料時也必須保持未決。

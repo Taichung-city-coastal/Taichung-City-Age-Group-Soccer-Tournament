@@ -1,6 +1,6 @@
 "use strict";
 
-// One-time verification utility for the 2026-11-26 fixed group snapshot.
+// Verification of frozen local group names against the current public Google Sheet.
 // The public website never calls this script or downloads the Sheet's group columns.
 const assert = require("node:assert/strict");
 const { GROUPS } = require("../js/schedule-engine.js");
@@ -35,7 +35,7 @@ async function compare(division) {
     }
     groups[match[1]] = teams;
   }
-  assert.deepEqual(groups, GROUPS[division], sheet + ": local team list differs from the frozen Sheet snapshot");
+  assert.deepEqual(groups, GROUPS[division], sheet + ": local team list differs from the latest Sheet group names");
   const count = Object.values(groups).reduce((total, teams) => total + teams.length, 0);
   console.log(sheet + ": " + Object.keys(groups).length + " 組 / " + count + " 隊，固定名單一致");
   return count;
