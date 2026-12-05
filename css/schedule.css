@@ -105,7 +105,7 @@
   background:#103d70;color:#fff;text-align:center;overflow-wrap:anywhere;line-height:1.4;
   box-shadow:0 5px 10px #0a3b6320}
 .fixed-group-team-name {font-size:13px;font-weight:800}
-.fixed-group-team-points {font-size:13px;color:#ffe099;font-weight:900;font-variant-numeric:tabular-nums}
+.fixed-group-team-points {display:block;font-size:14px;color:#ffe099;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fixed-group-qualifier {display:inline-block;padding:2px 9px;border-radius:20px;
   background:#f5cf73;color:#163956;font-size:11px;font-weight:900}
 .fixed-group-team.is-first {border:2px solid #f1bf4d}

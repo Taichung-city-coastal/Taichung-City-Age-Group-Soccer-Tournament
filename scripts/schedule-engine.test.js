@@ -79,6 +79,8 @@ function gvizRow(values) {
   assert.equal(engine.canonicalTeam("u6", "LOBO FC"), "LOBO");
   assert.equal(engine.groupLetterForTeam("u6", "LOBO"), "B");
   assert.equal(engine.groupLetterForTeam("u6", "東勢幼兒園（閃電疾風）"), "A");
+  assert.equal(engine.canonicalTeam("u6", "東勢幼兒園"), "東勢幼兒園（閃電疾風）");
+  assert.equal(engine.groupLetterForTeam("u6", "東勢幼兒園"), "A");
   assert.equal(engine.canonicalTeam("u6", "HIKARI"), "HIKARI光之足球");
   assert.equal(engine.canonicalTeam("u8", "藍鯨"), "台中藍鯨");
   assert.equal(engine.canonicalTeam("u8", "永隆"), "YLES永隆");
@@ -184,6 +186,19 @@ function gvizRow(values) {
   assert.equal(harbor.points, 0);
   assert.deepEqual([harbor.played, harbor.wins, harbor.draws, harbor.losses], [1, 0, 0, 1]);
   assert.deepEqual(group.qualifiers, {});
+}
+
+// 三角形實際 Google 賽程使用東勢幼兒園簡稱，仍須正確累積積分並對應到正式隊名。
+{
+  const rows = [
+    match(1, "u6", "東勢幼兒園", "0:2", "U-Kicker"),
+    match(4, "u6", "東勢幼兒園", "0:7", "ORIGINAL"),
+    match(7, "u6", "U-Kicker", "1:1", "ORIGINAL")
+  ];
+  const group = engine.computeGroupStandings("u6", rows, "A");
+  assert.equal(group.complete, true);
+  assert.deepEqual(group.entries.map(({ points, played }) => [points, played]), [[0, 2], [4, 2], [4, 2]]);
+  assert.deepEqual(group.qualifiers, { A1: "ORIGINAL", A2: "U-Kicker" });
 }
 
 // 第一名若仍是兩隊同分群，後面的單一隊伍實際是第三名，不能誤標成 A2。

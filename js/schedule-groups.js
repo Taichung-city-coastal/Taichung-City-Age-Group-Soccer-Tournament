@@ -225,9 +225,11 @@
     teams.forEach((team, index) => {
       const entry = standings.entries.find((item) => item.name === team);
       const slot = node("div", "fixed-group-team fixed-group-team--" + spots[index]);
+      const points = node("span", "fixed-group-team-points", "積分 " + (entry?.points ?? 0) + " 分");
+      points.title = "已賽 " + (entry?.played ?? 0) + " 場";
       slot.append(
         node("span", "fixed-group-team-name", team),
-        node("span", "fixed-group-team-points", (entry?.points ?? 0) + " 分")
+        points
       );
       const first = standings.qualifiers[letter + "1"] === team;
       const second = standings.qualifiers[letter + "2"] === team;

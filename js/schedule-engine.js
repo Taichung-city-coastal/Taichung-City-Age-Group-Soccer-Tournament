@@ -73,6 +73,8 @@
   });
 
   const TEAM_ALIASES = Object.freeze({
+    // 賽程工作表使用簡稱；分組圖保持大會公布的完整隊名。
+    "u6:東勢幼兒園": "東勢幼兒園（閃電疾風）",
     "lobofc": "LOBO",
     "originalfc": "ORIGINAL",
     "ukickerfootballclub": "U-Kicker",
