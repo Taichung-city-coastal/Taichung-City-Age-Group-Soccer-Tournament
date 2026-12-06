@@ -101,11 +101,15 @@
           }, result.goals[scoreIndex]));
         });
         if (result.penalties) {
+          // 依圖上兩個隊伍的順序顯示 PK，比照邊線上的正規比分調整主客方向。
+          const penaltyScores = edge.sides.map((teamIndex) =>
+            result.penalties[indices.indexOf(teamIndex)]);
+          const bottomEdge = edge.number[1] > 140;
           group.append(svg("text", {
             x: edge.number[0],
-            y: edge.number[1] + 13,
+            y: edge.number[1] + (bottomEdge ? -17 : 13),
             class: "fixed-group-game-pk"
-          }, "PK"));
+          }, "PK " + penaltyScores.join(":")));
         } else if (result.overtimePlayed) {
           group.append(svg("text", {
             x: edge.number[0],
@@ -244,6 +248,10 @@
     if (!matches.length) note.textContent = "分組名單已固定，等待比賽成績同步。";
     else if (standings.complete && standings.reason) note.textContent = "已完成小組賽；" + standings.reason + "，須由大會確認名次。";
     else if (standings.complete) note.textContent = "小組賽已完成，依積分及同分判定規則確定名次。";
+    if (note.textContent && [...records.values()].some(({ row }) =>
+      (row.result || engine.parseResult(row.score))?.penalties)) {
+      note.textContent += " PK 用於同分名次判定，平手雙方各得 1 分。";
+    }
     if (note.textContent) wrapper.append(note);
     wrapper.append(standingsTable(standings), fixturesDetails(teams, records));
     return wrapper;

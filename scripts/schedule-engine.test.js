@@ -149,7 +149,7 @@ function gvizRow(values) {
   assert.deepEqual(standings.qualifiers, { A1: "YLES永隆", A2: "台中藍鯨" });
 }
 
-// 小組未完成不得產生 A1/A2；公平競賽無資料時也必須保持未決。
+// 小組未完成不得產生 A1/A2；三隊所有比序相同時須等待大會抽籤。
 {
   const incomplete = [
     match(1, "u10", "ORIGINAL", "1:0", "海線"),
@@ -168,7 +168,7 @@ function gvizRow(values) {
   assert.equal(unresolvedStandings.complete, true);
   assert.equal(unresolvedStandings.ranking, null);
   assert.deepEqual(unresolvedStandings.qualifiers, {});
-  assert.equal(unresolvedStandings.reason, "公平競賽積分待確認");
+  assert.equal(unresolvedStandings.reason, "抽籤決定名次");
 }
 
 // 小組圖積分表與勝／和／敗欄位使用相同比分判定，尚未踢完仍能顯示目前積分。
@@ -193,12 +193,41 @@ function gvizRow(values) {
   const rows = [
     match(1, "u6", "東勢幼兒園", "0:2", "U-Kicker"),
     match(4, "u6", "東勢幼兒園", "0:7", "ORIGINAL"),
-    match(7, "u6", "U-Kicker", "1:1", "ORIGINAL")
+    match(7, "u6", "U-Kicker", "1:1 PK 0:1", "ORIGINAL")
   ];
   const group = engine.computeGroupStandings("u6", rows, "A");
   assert.equal(group.complete, true);
   assert.deepEqual(group.entries.map(({ points, played }) => [points, played]), [[0, 2], [4, 2], [4, 2]]);
   assert.deepEqual(group.qualifiers, { A1: "ORIGINAL", A2: "U-Kicker" });
+}
+
+// 大會實際案例：U15 A 組同為 1 分，THUFC 在直接對戰 PK 1:0 獲勝；
+// PK 不改雙方的「和」與積分，但必須讓 THUFC 排在苗栗肯尼獅之前。
+{
+  function u15A(teamA, score, teamB) {
+    return [
+      match(1, "u15", "BEST足球俱樂部", "3:0", "THUFC"),
+      match(4, "u15", "BEST足球俱樂部", "2:0", "苗栗肯尼獅"),
+      match(7, "u15", teamA, score, teamB)
+    ];
+  }
+  for (const rows of [
+    u15A("苗栗肯尼獅", "1:1 pk(0:1)", "THUFC"),
+    u15A("THUFC", "1:1 PK 1:0", "苗栗肯尼獅")
+  ]) {
+    const group = engine.computeGroupStandings("u15", rows, "A");
+    assert.equal(group.complete, true);
+    assert.deepEqual(group.entries.map(({ points, draws }) => [points, draws]), [[6, 0], [1, 1], [1, 1]]);
+    assert.deepEqual(group.ranking, ["BEST足球俱樂部", "THUFC", "苗栗肯尼獅"]);
+    assert.deepEqual(group.qualifiers, { A1: "BEST足球俱樂部", A2: "THUFC" });
+  }
+  for (const score of ["1:1", "1:1 pk(0:0)"]) {
+    const group = engine.computeGroupStandings("u15",
+      u15A("苗栗肯尼獅", score, "THUFC"), "A");
+    assert.equal(group.ranking, null);
+    assert.equal(group.reason, "PK 勝負待確認");
+    assert.deepEqual(group.qualifiers, { A1: "BEST足球俱樂部" });
+  }
 }
 
 // 第一名若仍是兩隊同分群，後面的單一隊伍實際是第三名，不能誤標成 A2。

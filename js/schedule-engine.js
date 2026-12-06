@@ -320,29 +320,36 @@
       if (!result) return;
       const pair = [firstIndex, secondIndex].sort((a, b) => a - b).join("-");
       if (byPair.has(pair)) return;
-      byPair.set(pair, { row, sides: [firstIndex, secondIndex], goals: result.goals.slice() });
+      byPair.set(pair, {
+        row, sides: [firstIndex, secondIndex], goals: result.goals.slice(),
+        // PK 僅在正規比分平手時用來判定同分名次，不列入勝敗及積分。
+        penaltyWinner: result.goals[0] === result.goals[1] && result.penalties &&
+          result.winnerSide !== null ? [firstIndex, secondIndex][result.winnerSide] : null
+      });
     });
 
     return { games: [...byPair.values()], complete: byPair.size === expected, expected };
   }
 
-  function fairPlayValue(fairPlay, division, letter, team) {
-    if (!fairPlay) return undefined;
-    const candidates = [
-      fairPlay[division] && fairPlay[division][letter] && fairPlay[division][letter][team],
-      fairPlay[letter] && fairPlay[letter][team],
-      fairPlay[team]
-    ];
-    return candidates.find((value) => typeof value === "number" && Number.isFinite(value));
-  }
-
-  function rankTiedTeams(indices, games, entries, division, letter, fairPlay, criterion) {
-    criterion = criterion || 0;
+  function rankTiedTeams(indices, games, entries, criterion = 0) {
     if (indices.length === 1) return [{ indices: indices.slice() }];
-    if (criterion > 5) return [{ indices: indices.slice(), reason: "同分待確認" }];
+    // 章程：只有兩隊同分時，比直接對戰；戰平就看該場 PK，不能拿全組淨勝球代替。
+    if (indices.length === 2) {
+      const direct = games.find((game) => indices.every((index) => game.sides.includes(index)));
+      if (!direct) return [{ indices: indices.slice(), reason: "直接對戰結果待確認" }];
+      const [home, away] = direct.goals;
+      const winner = home !== away
+        ? direct.sides[home > away ? 0 : 1]
+        : direct.penaltyWinner;
+      if (winner == null) return [{ indices: indices.slice(), reason: "PK 勝負待確認" }];
+      return [{ indices: [winner] }, { indices: [indices.find((index) => index !== winner)] }];
+    }
+
+    // 章程：三隊以上同分比較相關淨勝球、相關進球、總淨勝球、總進球；全同須抽籤。
+    if (criterion > 3) return [{ indices: indices.slice(), reason: "抽籤決定名次" }];
 
     const involved = new Set(indices);
-    const related = new Map(indices.map((index) => [index, { points: 0, goalsFor: 0, goalsAgainst: 0 }]));
+    const related = new Map(indices.map((index) => [index, { goalsFor: 0, goalsAgainst: 0 }]));
     games.forEach((game) => {
       if (!involved.has(game.sides[0]) || !involved.has(game.sides[1])) return;
       const first = related.get(game.sides[0]);
@@ -352,38 +359,29 @@
       first.goalsAgainst += goals[1];
       second.goalsFor += goals[1];
       second.goalsAgainst += goals[0];
-      if (goals[0] === goals[1]) {
-        first.points += 1;
-        second.points += 1;
-      } else {
-        (goals[0] > goals[1] ? first : second).points += 3;
-      }
     });
 
     function metric(index) {
       const mini = related.get(index);
       const full = entries[index];
       switch (criterion) {
-        case 0: return mini.points;
-        case 1: return mini.goalsFor - mini.goalsAgainst;
-        case 2: return mini.goalsFor;
-        case 3: return full.goalsFor - full.goalsAgainst;
-        case 4: return full.goalsFor;
-        case 5: return fairPlayValue(fairPlay, division, letter, full.name);
+        case 0: return mini.goalsFor - mini.goalsAgainst;
+        case 1: return mini.goalsFor;
+        case 2: return full.goalsFor - full.goalsAgainst;
+        case 3: return full.goalsFor;
         default: return undefined;
       }
     }
 
     const scores = indices.map((index) => ({ index, value: metric(index) }));
-    if (scores.some((score) => typeof score.value !== "number" || !Number.isFinite(score.value))) {
-      return [{ indices: indices.slice(), reason: criterion === 5 ? "公平競賽積分待確認" : "同分待確認" }];
-    }
+    if (scores.some((score) => typeof score.value !== "number" || !Number.isFinite(score.value)))
+      return [{ indices: indices.slice(), reason: "同分待確認" }];
     const values = [...new Set(scores.map((score) => score.value))].sort((a, b) => b - a);
-    if (values.length === 1) return rankTiedTeams(indices, games, entries, division, letter, fairPlay, criterion + 1);
+    if (values.length === 1) return rankTiedTeams(indices, games, entries, criterion + 1);
 
     return values.flatMap((value) => {
       const tied = scores.filter((score) => score.value === value).map((score) => score.index);
-      return rankTiedTeams(tied, games, entries, division, letter, fairPlay, 0);
+      return rankTiedTeams(tied, games, entries, 0);
     });
   }
 
@@ -421,12 +419,11 @@
       };
     }
 
-    const fairPlay = options && options.fairPlay;
     const indices = entries.map((_, index) => index);
     const points = [...new Set(entries.map((entry) => entry.points))].sort((a, b) => b - a);
     const places = points.flatMap((point) => {
       const tied = indices.filter((index) => entries[index].points === point);
-      return rankTiedTeams(tied, collected.games, entries, division, letter, fairPlay, 0);
+      return rankTiedTeams(tied, collected.games, entries, 0);
     });
     const qualifiers = {};
     let position = 1;
